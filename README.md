@@ -1,5 +1,7 @@
 ### `Overview`
 
+- In addition to the analysis, this tool explains the risks that each missing or misconfigured security header can pose.
+
 <img width="915" height="630" alt="fieldfront" src="https://github.com/user-attachments/assets/28d87746-93b2-4b90-976c-52aefae7f010" />
 
 
