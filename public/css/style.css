@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0 auto;
+  padding: 0 12px 24px;
+  max-width: 900px;
+  background: #ffffff;
+  color: #000000;
+  font: 1rem/1.4 "Times New Roman", Times, serif;
+}
+
+header {
+  margin: 12px 0 16px;
+  padding: 8px 12px;
+  background: #003366;
+  color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+header p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 8px 0;
+}
+
+hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid #666666;
+}
+
+a {
+  color: #0000ee;
+}
+
+a:visited {
+  color: #551a8b;
+}
+
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+h2:focus-visible {
+  outline: 3px solid #cc3300;
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 12px;
+  top: 4px;
+  padding: 4px 8px;
+  background: #ffffff;
+}
+
+code,
+textarea {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 6px;
+  border: 2px inset #808080;
+  background: #ffffff;
+  color: #000000;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  padding: 4px 12px;
+  min-height: 32px;
+  border: 2px outset #e0e0e0;
+  border-radius: 0;
+  background: #d4d0c8;
+  color: #000000;
+  font: inherit;
+}
+
+button:active {
+  border-style: inset;
+}
+
+button:disabled {
+  color: #595959;
+}
+
+#input-status {
+  min-height: calc(2.8em + 14px);
+  padding: 6px 8px;
+  border: 1px solid #666666;
+  background: #f0f0f0;
+}
+
+#input-status[data-state="discarded"] {
+  border-color: #990000;
+  background: #ffffff;
+  color: #990000;
+  font-weight: bold;
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 8px 0;
+  border: 1px solid #666666;
+  border-width: 1px 0 0 1px;
+}
+
+.counts div {
+  border: 1px solid #666666;
+  border-width: 0 1px 1px 0;
+}
+
+.counts dt {
+  padding: 2px 8px;
+  background: #d4d0c8;
+  font-weight: bold;
+}
+
+.counts dd {
+  margin: 0;
+  padding: 2px 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.25rem;
+}
+
+.context {
+  font-weight: bold;
+}
+
+.finding {
+  margin: 0 0 14px;
+  border: 1px solid #666666;
+}
+
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 8px;
+  background: #d4d0c8;
+}
+
+.status {
+  padding: 1px 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.status-fail {
+  background: #990000;
+  color: #ffffff;
+}
+
+.status-warning {
+  background: #ffcc00;
+  color: #000000;
+}
+
+.status-pass {
+  background: #006600;
+  color: #ffffff;
+}
+
+.status-not-applicable {
+  background: #ffffff;
+  color: #000000;
+}
+
+.finding dl {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  border-top: 1px solid #999999;
+}
+
+.row dt {
+  padding: 4px 8px;
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+.row dd {
+  margin: 0;
+  padding: 4px 8px;
+}
+
+.row p,
+.row ul {
+  margin: 0;
+}
+
+.row ul {
+  padding-left: 1.2rem;
+}
+
+.row code {
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #input-status {
+    min-height: calc(5.6em + 14px);
+  }
+}
+
+@media (forced-colors: active) {
+  .status {
+    border: 1px solid;
+  }
+}

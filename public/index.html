@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Fieldline: HTTP response header analyzer</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#results-heading">Skip to results</a>
+<header>
+<h1>Fieldline</h1>
+<p>HTTP response header analyzer</p>
+</header>
+<main>
+<h2 id="input-heading">Raw HTTP response</h2>
+<p>Paste the status line and headers. Everything is processed in this browser: nothing is sent or stored.</p>
+<noscript><p class="notice">This tool runs entirely in the browser and needs JavaScript.</p></noscript>
+<label for="response-input">Status line and headers:</label>
+<textarea id="response-input" rows="14" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-describedby="input-format" disabled></textarea>
+<div class="buttons">
+<button type="button" id="load-sample" disabled>Load sample</button>
+<button type="button" id="clear-input" disabled>Clear input</button>
+<button type="button" id="save-text" disabled>Save as text</button>
+<button type="button" id="save-json" disabled>Save as JSON</button>
+</div>
+<p id="input-status" role="status" data-state="idle">Waiting for input.</p>
+<p id="input-format" class="small">Accepted format: an HTTP status line, then one <code>Name: value</code> header per line. Printable ASCII only, up to 65,536 characters, 512 lines and 16,384 characters per line. Folded header lines are not accepted. Input that breaks these rules is discarded.</p>
+<hr>
+<h2 id="results-heading" tabindex="-1">Results</h2>
+<dl class="counts">
+<div><dt>Fail</dt><dd id="count-fail">0</dd></div>
+<div><dt>Warning</dt><dd id="count-warning">0</dd></div>
+<div><dt>Pass</dt><dd id="count-pass">0</dd></div>
+<div><dt>Not applicable</dt><dd id="count-not-applicable">0</dd></div>
+</dl>
+<p class="small">Sorted by severity. Severity ratings are this tool's own judgement; neither OWASP source assigns them. One response cannot show the URL scheme, how the server treats other requests, or whether the content is sensitive.</p>
+<div id="results"></div>
+</main>
+<footer>
+<hr>
+<p>Fieldline. Rules follow the OWASP HTTP Headers Cheat Sheet, the OWASP Secure Headers Project, MDN and the cited RFCs.</p>
+</footer>
+</body>
+</html>

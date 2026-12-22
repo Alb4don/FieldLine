@@ -1,0 +1,18 @@
+{
+  "name": "fieldline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Client-side analyzer for raw HTTP response headers",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.js\" \"test/fuzz/*.test.js\" \"test/static/*.test.js\"",
+    "test:browser": "node --test --test-concurrency=1 \"test/bdd/*.test.js\" \"test/browser/*.test.js\"",
+    "serve": "node tools/serve.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}
